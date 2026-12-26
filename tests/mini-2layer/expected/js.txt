@@ -1,0 +1,28 @@
+<E>/build/js/draw.tpl.js
+<E>/build/js/erc.js
+<E>/build/js/nets.js
+<E>/build/js/pcb_apply.tpl.js
+<E>/build/js/pcb_drc.js
+<E>/build/js/pcb_hide.js
+<E>/build/js/pcb_import.js
+<E>/build/js/pcb_parts.js
+<E>/build/js/pcb_production.js
+<E>/build/js/pcb_rules.js
+<E>/build/js/pcb_view3d.js
+<E>/build/js/route_apply.tpl.js
+<E>/build/js/route_export.js
+<E>/build/js/setup_new_pcb.js
+bcf1f6e26d947d45 build/js/draw.tpl.js
+e589bec2e670602d build/js/erc.js
+489421b34e91a267 build/js/nets.js
+f942c345c15ad4fc build/js/pcb_apply.tpl.js
+1fc4dfbaacfe363f build/js/pcb_drc.js
+e86ce57f55a056e2 build/js/pcb_hide.js
+c91002283750648d build/js/pcb_import.js
+7e875b6de76fc456 build/js/pcb_parts.js
+eb25b5d688fa9843 build/js/pcb_production.js
+999328b7973384d4 build/js/pcb_rules.js
+4b655b4068468544 build/js/pcb_view3d.js
+478b7dc5fcb84ea7 build/js/route_apply.tpl.js
+0d8a25ae4134a6f6 build/js/route_export.js
+8716eeadb9110d4d build/js/setup_new_pcb.js

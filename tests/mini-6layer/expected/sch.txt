@@ -1,0 +1,3 @@
+pages ['POWER'] parts 3 errors 0 style 0
+65bcfd23a1555685 build/netlist.json
+28cda8e570f3cae7 build/POWER.js

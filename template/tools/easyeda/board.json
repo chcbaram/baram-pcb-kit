@@ -1,0 +1,13 @@
+{
+ "name": "BARAM-NAME",
+ "rev": "R1.0",
+ "title": "",
+ "schematic": "SCH-NAME",
+ "board": "NAME",
+ "pcb_name": "PCB-NAME",
+ "pages": ["POWER", "MCU"],
+ "size": [80, 50],
+ "layers": 4,
+ "corner": 2,
+ "hole": {"inset": 3, "d": 3.2, "pad": 5.4, "keep": 3.1}
+}

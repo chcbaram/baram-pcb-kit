@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.pyc
+/tools/easyeda/build/
+/tools/easyeda/board.json
+/tools/easyeda/ids.json

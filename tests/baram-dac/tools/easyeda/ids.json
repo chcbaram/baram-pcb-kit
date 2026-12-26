@@ -1,0 +1,11 @@
+{
+ "pages": {
+  "POWER": "588e7ab44b6ba5b7",
+  "MCU": "c53afd03dc55c52b",
+  "UI": "0272843d36622964",
+  "AUDIO": "5923f7f528c0c15c"
+ },
+ "sch": "f8111875241e0fe0",
+ "board": "498a85d5542c515e",
+ "pcb": "afcc928c4e5ec9b8"
+}

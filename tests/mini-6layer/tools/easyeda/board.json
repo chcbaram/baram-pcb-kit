@@ -1,0 +1,12 @@
+{
+ "name": "BARAM-KITTEST5",
+ "rev": "R1.0",
+ "title": "",
+ "schematic": "SCH-KITTEST5",
+ "board": "KITTEST5",
+ "pcb_name": "PCB-KITTEST5",
+ "pages": ["POWER", "MCU"],
+ "size": [60, 40],
+ "layers": 6, "corner": 2,
+ "hole": {"inset": 3, "d": 3.2, "pad": 5.4, "keep": 3.1}
+}

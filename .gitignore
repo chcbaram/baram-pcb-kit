@@ -4,3 +4,5 @@ __pycache__/
 /tools/easyeda/build/
 /tools/easyeda/board.json
 /tools/easyeda/ids.json
+# 시험 자료의 build 폴더는 올린다(전역 .gitignore 가 build 를 빼는 경우가 있다)
+!/tests/*/tools/easyeda/build/

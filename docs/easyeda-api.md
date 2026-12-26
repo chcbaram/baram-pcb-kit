@@ -19,6 +19,8 @@ v4.1.140, 공식 MCP(`easyeda-pro`) 기준이다. 창은 `headless:false`, `half
 - NC 는 저장한 뒤 `sch_SourcePin.setNoConnect` 로만 들어간다. NC 가 켜진 핀에는 선을 만들 수 없다.
 - 포트는 `createNetPort('IN', net, x, y, rot)`. 왼쪽 0, 오른쪽 180.
 - 이름 없는 넷(`$5N...`)은 페이지를 다시 그리면 번호가 바뀐다. 넷 이름 대신 핀으로 찾는다.
+- **`sch_PrimitiveWire.modify(id,{line})` 는 넷 이름을 지운다.** 이름이 있는 선은 `{line,net}` 을 함께 준다. 고친 뒤 넷리스트를 전과 비교한다.
+- 선 위의 넷 이름은 키가 `Name` 인 속성이다(부모가 선). 자리는 가장 긴 토막 위, 선 전체의 가운데. `sch_PrimitiveAttribute.modify(id,{x,y})` 로 옮긴다. 넷 이름이 바뀌는 것은 아니다.
 - 다시 그린 직후 뽑은 넷리스트는 일부 연결이 빠져 있다. 4초쯤 기다린다.
 
 ## PCB

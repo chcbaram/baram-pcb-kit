@@ -12,7 +12,7 @@
 <E>/build/js/route_apply.tpl.js
 <E>/build/js/route_export.js
 <E>/build/js/setup_new_pcb.js
-f30801961bf8ddf3 build/js/draw.tpl.js
+a1e83b41ba2ebb1a build/js/draw.tpl.js
 e589bec2e670602d build/js/erc.js
 489421b34e91a267 build/js/nets.js
 1685c39aaf810ade build/js/pcb_apply.tpl.js

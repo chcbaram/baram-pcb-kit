@@ -28,9 +28,14 @@ const ts=await eda.sch_PrimitiveText.getAll();const txtSame=same(ts.map(t=>key(t
 const diff=(have,wantK)=>{const m=cnt(wantK),del=[];for(const [k,o] of have){if(m[k]>0)m[k]--;else del.push(o)}return {del,left:m}};
 const nd=diff(nets.map(c=>[key(c.getState_Net(),c.getState_X(),c.getState_Y()),c]),[...P.flags.map(f=>key(f[1],f[2],f[3])),...P.ports.map(p=>key(p[0],p[1],p[2]))]);
 const td=diff(ts.map(t=>[key(t.getState_Content(),t.getState_X(),t.getState_Y()),t]),P.texts.map(t=>key(t[2],t[0],t[1])));
+// 넷 이름: 자리를 정해 둔 것(labels)만 본다. [넷,x,y,회전]
+const labs=async()=>{const L=P.labels||[];if(!L.length)return [];const A=(await eda.sch_PrimitiveAttribute.getAll()).filter(a=>a.getState_Key()==='Name'),W=await eda.sch_PrimitiveWire.getAll();
+  return L.map(([n,x,y,r])=>{const w=W.find(w=>w.getState_Net()===n&&flat(w).some(([a,b,c,d])=>Math.min(a,c)<=x&&x<=Math.max(a,c)&&Math.min(b,d)<=y&&y<=Math.max(b,d))),a=w&&A.find(a=>a.getState_ParentPrimitiveId()===pid(w));
+    return {n,x,y,r,a,ok:!!a&&R(a.getState_X())===R(x)&&R(a.getState_Y())===R(y)}})};
+const labMove=(await labs()).filter(l=>!l.ok).map(l=>l.n+'@'+l.x+','+l.y);
 const take=(m,k)=>m[k]>0?(m[k]--,true):false;
 const redraw=!wireSame;
-const plan={keep:keepC.size,del:delC.map(c=>c.getState_Designator()),move:moveC.map(m=>m[1].ref),add:[...want.keys()].filter(r=>!keepC.has(r)),netDel:nd.del.map(c=>c.getState_Net()+'@'+c.getState_X()+','+c.getState_Y()).slice(0,80),netSame,wireSame,txtSame};
+const plan={keep:keepC.size,del:delC.map(c=>c.getState_Designator()),move:moveC.map(m=>m[1].ref),add:[...want.keys()].filter(r=>!keepC.has(r)),netDel:nd.del.map(c=>c.getState_Net()+'@'+c.getState_X()+','+c.getState_Y()).slice(0,80),netSame,wireSame,txtSame,labMove};
 if(P.dry)return {dry:true,...plan};
 {if(redraw&&ws.length)await eda.sch_PrimitiveWire.delete(ws.map(pid));const d=[...delC,...nd.del].map(pid);if(d.length)await eda.sch_PrimitiveComponent.delete(d);
   for(const [c,w] of moveC)await eda.sch_PrimitiveComponent.modify(pid(c),{x:w.x,y:w.y,rotation:w.r,mirror:!!w.m})}
@@ -59,6 +64,8 @@ for(const f of P.flags){if(!take(nd.left,key(f[1],f[2],f[3])))continue;try{await
 for(const p of P.ports){if(!take(nd.left,key(p[0],p[1],p[2])))continue;try{const [n,x,y,s]=p;await eda.sch_PrimitiveComponent.createNetPort('IN',n,x,y,s==='L'?0:180,false)}catch(e){err.push('port '+p+' '+e.message)}}
 if(redraw)for(const w of P.wires){try{const r=w.net?await eda.sch_PrimitiveWire.create(w.p,w.net):await eda.sch_PrimitiveWire.create(w.p);if(!r)err.push('wire '+w.p)}catch(e){err.push('wire '+w.p+' '+(e.message||JSON.stringify(e)))}}
 for(const t of P.texts){if(!take(td.left,key(t[2],t[0],t[1])))continue;try{await eda.sch_PrimitiveText.create(t[0],t[1],t[2],0,null,null,t[3],false,false,false,3)}catch(e){err.push('text '+e.message)}}
+if((P.labels||[]).length){await S(1500);for(const l of await labs()){if(l.ok)continue;if(!l.a){err.push('label '+l.n+' '+l.x+','+l.y);continue}
+  try{await eda.sch_PrimitiveAttribute.modify(pid(l.a),{x:l.x,y:l.y,rotation:l.r})}catch(e){err.push('label '+l.n+' '+(e.message||JSON.stringify(e)))}}}
 await S(800);await eda.sch_Document.save();await S(1500);
 // No-Connect 는 저장된 뒤 소스 API 로만 적용된다 (canvas pin.done() 은 반영되지 않음)
 let ncOk=0;

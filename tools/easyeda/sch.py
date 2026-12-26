@@ -24,16 +24,25 @@ class Comp:
         n=str(n)
         if n in s.pins: return s.pins[n][:2]
         c=[v[:2] for v in s.pins.values() if v[2]==n]; assert len(c)==1,(s.ref,n,c); return c[0]
+def label(P,at=None):
+    """넷 이름의 자리 (x,y,회전). EasyEDA 는 가장 긴 토막 위, 선 전체의 가운데에 놓는다"""
+    T=list(zip(P,P[1:])); a,b=max(T,key=lambda t:abs(t[0][0]-t[1][0])+abs(t[0][1]-t[1][1]))
+    if at:
+        k=[(p,q) for p,q in T if min(p[0],q[0])<=at[0]<=max(p[0],q[0]) and min(p[1],q[1])<=at[1]<=max(p[1],q[1])]; assert k,('넷 이름 자리가 선 위가 아님',at,P); return (*at,0 if k[0][0][1]==k[0][1][1] else 90)
+    m=lambda i:(min(p[i] for p in P)+max(p[i] for p in P))/2
+    return (m(0),a[1],0) if a[1]==b[1] else (a[0],m(1),90)
 class Page:
     all=[]
-    def __init__(s,name,uuid): s.name,s.uuid=name,uuid; s.c=[];s.w=[];s.f=[];s.p=[];s.n=[];s.t=[];Page.all.append(s)
+    def __init__(s,name,uuid): s.name,s.uuid=name,uuid; s.c=[];s.w=[];s.f=[];s.p=[];s.n=[];s.t=[];s.l=[];Page.all.append(s)
     def comp(s,*a,**k): c=Comp(s,*a,**k); s.c.append(c); return c
-    def wire(s,*pts,net=''):
+    def wire(s,*pts,net='',at=None):
+        """net: 선 위에 적는 넷 이름. at=(x,y): 그 글자의 왼쪽 끝(세로 선은 아래쪽 끝) 자리. 없으면 EasyEDA 가 정하는 자리"""
         P=[pts[0]]
         for q in pts[1:]:
             if q==P[-1]: continue
             assert q[0]==P[-1][0] or q[1]==P[-1][1],('diag',s.name,P[-1],q); P.append(q)
         if len(P)>1: s.w.append((P,net))
+        if net: s.l.append((net,*label(P,at),bool(at)))
     def pwr(s,net,x,y,r=0): s.f.append(('Power',net,x,y,r))
     def gnd(s,x,y,r=0,net='GND'): s.f.append(('Ground',net,x,y,r))
     def port(s,net,x,y,side): s.p.append((net,x,y,side))
@@ -134,4 +143,4 @@ def netlist(pages=None):
     return nets,err
 def dump(pg,path):
     json.dump(dict(name=pg.name,uuid=pg.uuid,comps=[dict(lcsc=c.lcsc,ref=c.ref,x=c.x,y=c.y,r=c.r,m=c.m,nobom=getattr(c,'nobom',False),pins={k:v[:2] for k,v in c.pins.items()}) for c in pg.c ],
-      wires=[dict(p=[z for q in P for z in q],net=n) for P,n in pg.w],flags=pg.f,ports=pg.p,nc=pg.n,texts=pg.t),open(path,'w'),ensure_ascii=False)
+      wires=[dict(p=[z for q in P for z in q],net=n) for P,n in pg.w],flags=pg.f,ports=pg.p,nc=pg.n,texts=pg.t,labels=[l[:4] for l in pg.l if l[4]]),open(path,'w'),ensure_ascii=False)

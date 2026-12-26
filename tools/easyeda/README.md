@@ -27,7 +27,7 @@ EasyEDA Pro 공식 MCP(`easyeda-pro`)로 회로도와 PCB 를 그리고, 이 컴
 ## 회로도
 
 1. 새 부품: `python3 setup/geo.py C번호 ...` → `build/geo_read.js` invoke → `python3 setup/geo.py merge`.
-2. `python3 run.py -q`: 쇼트, 끊긴 선, 떠 있는 핀(ERR)과 모양(STYLE: 전원 심볼 열, GND 높이, 글자 겹침)을 본다.
+2. `python3 run.py -q`: 쇼트, 끊긴 선, 떠 있는 핀(ERR)과 모양(STYLE: 전원 심볼 열, GND 높이, 글자와 넷 이름 겹침, 불필요한 꺾임, 짝이 되는 선의 꺾임 위치)을 본다. 선 위 넷 이름의 자리는 `pg.wire(...,net='USB_DM',at=(x,y))`.
 3. `build/<PAGE>.dry.js` 로 바뀔 것을 보고 `build/<PAGE>.js` invoke. 달라진 것만 바꾼다. 90초가 넘으면 먼저 돌아오고 끝나면 `build/<PAGE>.done.json` 이 생긴다.
 4. `nets.js` → `python3 check_netlist.py`, `erc.js`.
 

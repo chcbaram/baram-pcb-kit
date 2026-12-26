@@ -1,6 +1,9 @@
-pages ['POWER', 'MCU', 'UI', 'AUDIO'] parts 172 errors 0 style 0
+STYLE POWER 나란한 두 선의 꺾임 위치가 다름 ((325, 960), (325, 995)) ((335, 935), (335, 950))
+STYLE POWER 넷 이름 겹침. at= 으로 옮긴다 (297.5, 960) ('USB_DM', ((325, 960), (325, 995))) ('USB_DM', ((300, 1020), (300, 880)))
+STYLE MCU 곧게 펼 수 있는 꺾임 (150, 850) (150, 860) 모서리를 (85, 850)
+pages ['POWER', 'MCU', 'UI', 'AUDIO'] parts 172 errors 0 style 3
 8d6a68f926981004 build/netlist.json
-549981bbfe396505 build/AUDIO.js
-f0d5c7908534e485 build/MCU.js
-680e292f0af654a7 build/POWER.js
-1d20d840481d905a build/UI.js
+8eed3a80ece4a77c build/AUDIO.js
+dabde3ced074e969 build/MCU.js
+055e6e2ae7013b62 build/POWER.js
+31ca88e29cd53c8f build/UI.js

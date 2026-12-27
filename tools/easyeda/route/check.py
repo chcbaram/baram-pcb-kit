@@ -100,7 +100,7 @@ off=[]; ent=0
 for n,L in con.items():
     for p,i in L:
         o=O[i]
-        if o[5]!='선': continue
+        if o[5]!='선' or p.name in plan.THERMAL: continue   # 바닥 패드는 넓은 면이라 중심을 따지지 않는다
         a,b=o[2],o[3]; ins=lambda q:abs(q[0]-p.x)<p.hw-1e-6 and abs(q[1]-p.y)<p.hh-1e-6
         if ins(a)==ins(b): continue
         ent+=1; dx,dy=b[0]-a[0],b[1]-a[1]
@@ -167,4 +167,8 @@ if __name__=='__main__':
     print('패드 몸통을 벗어난 방열 비아',len(epv)); [print('  ',*b) for b in sorted(epv)]
     print('짧은 직각 계단',len(step),'직각 모서리',len(rc)); [print('  ',*b) for b in sorted(step)]
     print('회로도와 넷이 다른 핀',len(netbad)); [print('  ',*b) for b in sorted(set(netbad))[:40]]
+    import loops
+    PP=[p for p in P if p.ref!='MH']; w=loops.power(); q=[(n,i[0]) if i else (n,) for n,*i in loops.find(R,PP) if n not in w]; print('갈라졌다 다시 붙는 신호선',len(q)); [print('  ',b[0]) for b in q]
+    q=loops.graze(R,PP); print('이어지지 않고 스치기만 하는 같은 넷',len(q)); [print('  ',*b) for b in q[:40]]
+    q=[g for g in plan.GUARD if loops.bypass(segs,vias,PP,*g)]; print('보호 소자를 거치지 않는 길',len(q),'/',len(plan.GUARD)); [print('  ',b[0]) for b in q]
     for f in plan.CHECKS: q=f(R['segs'],R['vias'],P); print('보드 전용',f.__name__,len(q)); [print('  ',*b) for b in q[:40]]

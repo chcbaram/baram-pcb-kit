@@ -40,7 +40,10 @@ def hit(name,x,y,r):   # 비아 둘레에서 면에 닿는 비율
     for i,rg in enumerate(F[name]):
         n=sum(1 for q in pts if sum(inP(*q,A) for A in rg)%2); best=max(best,(n,i))
     return best
+def partial(vias,names):   # 전원 비아인데 자기 L3 영역의 가장자리에 걸쳐 덜 닿는 것(둘레 16칸 중 1~11칸)
+    return [(v[0],round(v[1],2),round(v[2],2),n) for v in vias if 'L3_'+v[0] in names for n in [hit('L3_'+v[0],v[1],v[2],v[4]/2)[0]] if 0<n<12]
 if __name__=='__main__':
+    q=partial(R['vias'],F); print('L3 영역에 걸치기만 한 비아',len(q)); [print('  ',*t) for t in q]
     for n,L in F.items(): a=sorted((round(area(r[0]),1) for r in L),reverse=True); print(n,'조각',len([v for v in a if v>.5]),a[:6])
     bad=0
     for v in R['vias']:

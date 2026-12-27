@@ -6,7 +6,7 @@ EasyEDA Pro 공식 MCP(`easyeda-pro`)로 회로도와 PCB 를 그리고, 이 컴
 
 | 파일 | 내용 |
 |---|---|
-| `board.json` | 이름, 리비전, 회로도·PCB 이름, 페이지, 크기(mm), **층 수(`layers` 2·4·6)**, 모서리 반지름, 고정 구멍 |
+| `board.json` | 이름, 리비전, 회로도·PCB 이름, 페이지, 크기(mm), **층 수(`layers` 2·4·6)**, 모서리 반지름, 고정 구멍, 이미 받아들인 추가 비용(`cost_ok`) |
 | `ids.json` | 문서 uuid. `setup/new_project.py` 가 만들고 `pcb` 만 손으로 적는다 |
 | `geo.json` | 심볼 핀 좌표. `setup/geo.py` 가 더한다 |
 | `pages/*.py` | 회로도(좌표로 적는다. 도우미는 `sch.py`) |
@@ -57,6 +57,10 @@ EasyEDA Pro 공식 MCP(`easyeda-pro`)로 회로도와 PCB 를 그리고, 이 컴
 1. `build/prod/` 폴더를 만들고 `pcb/production.js` invoke.
 2. `python3 pcb/production.py build/prod` → `hardware/production/`.
 3. `python3 pcb/gerber_check.py <거버 zip> <그림 폴더>`.
+
+## 비용
+
+`python3 cost.py <장 수>`: 회로도 뒤, 배선 전, 배선 뒤, 발주 전에. 비아 크기, Standard 조립을 정하는 부품, Extended 부품, 보드 크기, 구멍 밀도, 재고를 보고 조립 고정 비용과 부품 값을 어림한다. **"비용이 더 붙는 것"이 있으면 사용자에게 먼저 묻고**, 받아들인 것은 `board.json` 에 `"cost_ok": ["LFE5U"]` 처럼 적는다. 기판 값과 배송비는 들어 있지 않다.
 
 ## 그 밖
 

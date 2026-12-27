@@ -1,0 +1,18 @@
+{
+"C307331": {
+"fp": "0402",
+"lib": "Basic",
+"model": "CL05B104KB54PNC",
+"price": 0.0086,
+"std": false,
+"stock": 25093401
+},
+"C52923": {
+"fp": "0402",
+"lib": "Basic",
+"model": "CL05A105KA5NQNC",
+"price": 0.0039,
+"std": false,
+"stock": 16147197
+}
+}

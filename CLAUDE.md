@@ -9,6 +9,7 @@ BARAM 보드들이 함께 쓰는 규칙·사례·도구다. 이 저장소를 참
 3. 회로를 새로 그리기 전에 `circuits/README.md` 에 확인된 것이 있는지 본다.
 4. 단계가 바뀔 때 `checklists/README.md` 의 그 단계를 확인한다.
 5. EasyEDA 를 다룰 때는 `docs/easyeda-api.md` 와 `tools/easyeda/README.md`.
+6. **비용은 미리 본다.** 회로도 뒤, 배선 전, 배선 뒤, 발주 전에 `cost.py` 를 돌린다. 새로 비용이 붙는 것이 나오면 진행하기 전에 무엇이, 왜, 얼마쯤인지와 피하는 방법을 사용자에게 묻는다. 받아들인 것은 `board.json` 의 `cost_ok` 에 적는다.
 
 보드 저장소의 `CLAUDE.md` 와 사용자의 말이 여기 규칙보다 우선한다. 다르면 보드 쪽을 따르고 무엇이 다른지 알려 준다.
 

@@ -25,6 +25,7 @@ Claude Code 에게 이렇게 말하면 됩니다.
 | 배선 | [rules/routing.md](rules/routing.md), [lessons](lessons/README.md) |
 | 실크 | [rules/silk.md](rules/silk.md) |
 | 부품 고르기 | [rules/parts.md](rules/parts.md), [circuits](circuits/README.md) |
+| 비용이 늘 것 미리 보기 | [도구의 비용 절](tools/easyeda/README.md#비용), [docs/jlcpcb.md](docs/jlcpcb.md) |
 | 발주 | [checklists](checklists/README.md) 4단계, [docs/jlcpcb.md](docs/jlcpcb.md) |
 | 도구 쓰는 법 | [tools/easyeda/README.md](tools/easyeda/README.md), [docs/easyeda-api.md](docs/easyeda-api.md) |
 | 예제 | [tests/baram-dac](tests/baram-dac) (4층, 부품 172개). 2층과 6층은 부품 3개짜리 [mini-2layer](tests/mini-2layer), [mini-6layer](tests/mini-6layer) |

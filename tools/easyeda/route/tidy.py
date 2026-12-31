@@ -114,6 +114,7 @@ while half(): nh+=1
 k=cut; corners(.12,.04)
 while half(): nh+=1
 print('비스듬히 바꾼 계단',nj,'+',nh,'늦게 깎은 모서리',cut-k)
+import straight; ns,left=straight.straight(segs,vias,skip=plan.MANUAL); print('나란한 선 사이 토막을 편 곳',ns,'남은 것',len(left))   # 45도 선 사이의 계단
 # 핀보다 두꺼운 선은 핀 위와 바로 바깥까지 핀 폭으로 줄인다. 두꺼운 쪽의 둥근 끝이 패드에 닿지 않게 (폭/2 + 0.1) 띄운다
 def neck(s):
     n,l,x1,y1,x2,y2,w=s; h=abs(y1-y2)<1e-6; L=math.hypot(x2-x1,y2-y1)

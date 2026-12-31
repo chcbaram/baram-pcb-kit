@@ -13,6 +13,7 @@ def edge(x,y,A): return min(C.sd((x,y),A[i-1],A[i]) for i in range(len(A)))
 def free(x,y,out,r=.225,h=.1,wide=False):
     if abs(x)>W2-.75 or abs(y)>H2-.75: return False
     if any(a-r-.1<x<c+r+.1 and b-r-.1<y<d+r+.1 for a,b,c,d in SILK): return False
+    if any(a-r-.1<x<c+r+.1 and b-r-.1<y<d+r+.1 for a,b,c,d in plan.KEEP): return False
     for n,z in plan.ZONES:   # 좁은 전원 영역은 뚫지 않는다. 넓은 영역(plan.WIDE)은 안쪽이면 허용
         e=edge(x,y,z)
         if e<.45 or n not in plan.WIDE and C.inP(x,y,z) and not(wide and e>=.8): return False

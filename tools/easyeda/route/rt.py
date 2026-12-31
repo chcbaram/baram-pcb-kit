@@ -24,5 +24,6 @@ def load():
     return out
 if __name__=='__main__':
     P=load(); print(len(P),[p for p in P if p.hole]); print(collections.Counter(p.kind for p in P))
+def mhr(p): return K.HOLE['keep']+.1   # 고정 구멍 둘레에 비울 반지름
 def pin_axis(p):   # 가늘고 긴 IC·커넥터 핀의 긴 방향: 1 가로, 2 세로, 0 해당 없음. 선은 이 방향으로만 드나든다. SOT-23 처럼 넓은 핀(0.6)은 옆으로 나가도 된다
     a,b=sorted((p.hw,p.hh)); return 0 if not p.ref.startswith(('U','CN')) or 2*a>.55 or b/a<1.4 else 1 if p.hw>p.hh else 2

@@ -42,8 +42,8 @@ EasyEDA Pro 공식 MCP(`easyeda-pro`)로 회로도와 PCB 를 그리고, 이 컴
 
 1. `route/export.js` → `build/route_board.json`.
 2. `route/plan.py` 를 쓰고 `python3 route/plan.py; python3 route/check.py build/manual.json` 으로 손배선만 검사(끊긴 넷은 정상).
-3. `clang++ -O3 -march=native -std=c++17 route/nr.cpp -o build/nr`
-4. `route/run.py 8 25`(씨앗 수, 초) → `route/tidy.py`(45도, 핀 폭) → `route/pour.py 4`(스티칭과 구역 비아, 적용 스크립트) → `route/check.py build/routes_final.json`.
+3. 배선기는 `route/run.py` 가 빌드한다. `plan.ROUTERS` 의 두 배선기(`nr`, `nr45_v2`)에 씨앗을 나눠 돌리고 가장 좋은 답을 고른다. 하나만 돌리려면 `route/run.py 8 60 nr`.
+4. `route/run.py 8 60`(씨앗 수, 초) → `route/tidy.py`(45도, 핀 폭) → `route/pour.py 4`(스티칭과 구역 비아, 적용 스크립트) → `route/check.py build/routes_final.json`.
 5. `build/route_dry.js` → `build/route_apply.js` → `build/route_pour.js` → `pcb/drc.js`.
 6. 다시 `route/export.js` → `route/readback.py` → `route/check.py build/routes_board.json` → `route/poured.py <폴더>`(걸치기만 한 전원 비아) → `route/power.py`(연결, 전압 강하, 비아·선·면의 전류) → `route/audit.py`(모양 점검).
 

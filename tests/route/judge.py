@@ -43,6 +43,11 @@ def judge(P,nets,segs,vias,tol=2e-3):
                 if x[0]==y[0]:
                     if d<-1e-3: par[F(i)]=F(j)
                 elif d<(.102 if x[5]==y[5]=='s' else .2 if x[5] in 'hH' or y[5] in 'hH' else .152)-tol: bad|={x[0],y[0]}&set(nets)
+    H=[(v[0],v[1],v[2],v[3]/2) for v in vias]+[(p.net,p.x,p.y,p.hole/2) for p in P if p.hole and p.ref!='MH']; nv=len(vias)   # 구멍 사이 0.45. 같은 넷도 본다
+    for i in range(nv):
+        for q in H[i+1:]:
+            v=H[i]
+            if (v[0] in nets or q[0] in nets) and abs(v[1]-q[1])<2 and abs(v[2]-q[2])<2 and math.hypot(v[1]-q[1],v[2]-q[2])-v[3]-q[3]<.45-tol: bad|={v[0],q[0]}&set(nets)
     g=collections.defaultdict(set)
     for i,o in enumerate(O):
         if o[0] in nets and o[5] in 'pPhH': g[o[0]].add(F(i))

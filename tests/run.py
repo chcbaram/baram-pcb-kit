@@ -18,7 +18,7 @@ for b in sorted(d for d in os.listdir(K+'/tests') if os.path.isdir(f'{K}/tests/{
     J={'선과 이름':lambda:sh(PY,K+'/tests/wires.py',E),'배선 모양':lambda:sh(PY,K+'/tests/shapes.py',E),'모양 점검':lambda:sh(PY,'route/audit.py','build/routes_board.json'),'회로도 대조':lambda:sh(PY,'check_netlist.py'),'배치':lambda:sh(PY,'pcb/place.py')+f('build/place.json'),'부품 간격':lambda:sh(PY,'pcb/jlc_spacing.py'),'배선 검사':lambda:sh(PY,'route/check.py','build/routes_board.json'),
        '스티칭과 면':lambda:sh(PY,'route/pour.py','4','keep')+f('build/routes_final.json')+f('build/route_pour.js'),'배선기 입력':lambda:sh(PY,'-c',"import sys; sys.path.insert(0,'route'); import run; print(run.build()[1:])")+f('build/nr.in'),
        '부은 동박':lambda:sh(PY,'route/poured.py'),'전원 저항':lambda:sh(PY,'route/power.py'),'거버':lambda:sh(PY,'pcb/gerber_check.py','build/prod/gerber.zip'),'발주 파일':lambda:sh(PY,'pcb/production.py','build/prod'),'비용':lambda:sh(PY,'cost.py','5','--cached'),'비용 규칙':lambda:sh(PY,K+'/tests/cost.py',E),
-       'JS 만들기':lambda:sh(PY,'js.py')+''.join(f('build/js/'+n) for n in sorted(os.listdir(E+'/build/js'))),'배선기 빌드':lambda:sh('clang++','-O3','-std=c++17','route/nr.cpp','-o','build/nr') or 'ok\n'}
+       'JS 만들기':lambda:sh(PY,'js.py')+''.join(f('build/js/'+n) for n in sorted(os.listdir(E+'/build/js'))),'배선기 빌드':lambda:sh('clang++','-O3','-std=c++17','route/nr.cpp','-o','build/nr')+sh('clang++','-O3','-ffast-math','-std=c++17','route/nr45_v2.cpp','-o','build/nr45_v2') or 'ok\n'}
     if b!='baram-dac': [J.pop(k) for k in('선과 이름','배선 모양','회로도 대조','배선기 빌드','비용 규칙')]
     with ThreadPoolExecutor(6) as ex: o.update({k:r.result() for k,r in {k:ex.submit(g) for k,g in J.items()}.items()})
     os.makedirs(S+'/expected',exist_ok=True)

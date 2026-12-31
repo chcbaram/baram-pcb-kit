@@ -23,6 +23,7 @@ Claude Code 에게 이렇게 말하면 됩니다.
 | 회로도 | [rules/schematic.md](rules/schematic.md), [circuits](circuits/README.md) |
 | 부품 배치 | [rules/placement.md](rules/placement.md), [lessons](lessons/README.md) |
 | 배선 | [rules/routing.md](rules/routing.md), [lessons](lessons/README.md) |
+| 배선기 고르기와 개선 | [docs/router.md](docs/router.md), [tests/route](tests/route) |
 | 실크 | [rules/silk.md](rules/silk.md) |
 | 부품 고르기 | [rules/parts.md](rules/parts.md), [circuits](circuits/README.md) |
 | 비용이 늘 것 미리 보기 | [도구의 비용 절](tools/easyeda/README.md#비용), [docs/jlcpcb.md](docs/jlcpcb.md) |
